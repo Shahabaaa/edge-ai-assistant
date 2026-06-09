@@ -1,0 +1,28 @@
+[project]
+name = "edge-ai-assistant"
+version = "0.1.0"
+description = "TinyLLaMA/LoRA-ready assistant prototype for edge devices."
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+tinyllama = [
+  "torch",
+  "transformers",
+  "peft",
+  "accelerate",
+]
+speech = [
+  "SpeechRecognition",
+  "pyttsx3",
+]
+
+[project.scripts]
+edge-assistant = "edge_assistant.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
